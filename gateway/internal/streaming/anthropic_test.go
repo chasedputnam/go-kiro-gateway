@@ -662,3 +662,22 @@ func TestStreamToAnthropic_InputTokensFallbackWithoutContextUsage(t *testing.T) 
 		t.Errorf("message_delta input_tokens = %d, want 5000 (the fallback estimate)", deltaInput)
 	}
 }
+
+func TestStreamToAnthropic_DuplicateToolCallStartEmitsOneBlock(t *testing.T) {
+	events := feedEvents(
+		KiroEvent{Type: EventTypeToolCallStart, ToolCall: &ToolCallInfo{ID: "toolu_dup", Name: "read"}},
+		KiroEvent{Type: EventTypeToolCallDelta, ToolCall: &ToolCallInfo{ID: "toolu_dup", Name: "read", Arguments: `{"path":"a"}`}},
+		KiroEvent{Type: EventTypeToolCallStop, ToolCall: &ToolCallInfo{ID: "toolu_dup", Name: "read"}},
+		KiroEvent{Type: EventTypeToolCallStart, ToolCall: &ToolCallInfo{ID: "toolu_dup", Name: "read"}},
+		KiroEvent{Type: EventTypeToolCallDelta, ToolCall: &ToolCallInfo{ID: "toolu_dup", Name: "read", Arguments: `{"path":"a"}`}},
+		KiroEvent{Type: EventTypeToolCallStop, ToolCall: &ToolCallInfo{ID: "toolu_dup", Name: "read"}},
+		KiroEvent{Type: EventTypeDone},
+	)
+
+	rec := httptest.NewRecorder()
+	StreamToAnthropic(rec, events, defaultAnthropicOpts())
+
+	if n := strings.Count(rec.Body.String(), `"id":"toolu_dup"`); n != 1 {
+		t.Fatalf("expected tool_use id toolu_dup to be started once, got %d", n)
+	}
+}

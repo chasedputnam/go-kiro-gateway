@@ -176,6 +176,16 @@ func StreamToOpenAI(w http.ResponseWriter, events <-chan KiroEvent, opts OpenAIS
 			if event.ToolCall == nil {
 				continue
 			}
+			// Skip a repeated start for a tool call already streamed, so the
+			// client never sees the same tool call id opened twice.
+			if id := event.ToolCall.ID; id != "" {
+				if _, done := streamedToolCallIDs[id]; done {
+					continue
+				}
+				if activeToolCallIndex >= 0 && activeToolCallID == id {
+					continue
+				}
+			}
 			finishStreamedToolCall()
 			activeToolCallIndex = nextToolCallIndex
 			nextToolCallIndex++
