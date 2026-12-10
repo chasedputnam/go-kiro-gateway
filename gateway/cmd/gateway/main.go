@@ -56,6 +56,7 @@ func run() error {
 		return fmt.Errorf("config: %w", err)
 	}
 	cfg.Version = version
+	client.SetKiroIDEVersion(cfg.KiroIDEVersion)
 
 	// 2. Initialize structured logging.
 	logging.Init(cfg.LogLevel, nil)
