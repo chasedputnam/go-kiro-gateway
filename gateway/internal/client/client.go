@@ -283,16 +283,13 @@ func isLocalhost(host string) bool {
 // Headers
 // ---------------------------------------------------------------------------
 
-// kiroIDEVersion is the Kiro IDE version advertised in the User-Agent headers.
-// Kiro rejects versions it no longer supports, so it can be overridden at
-// startup with KIRO_IDE_VERSION via SetKiroIDEVersion.
-var kiroIDEVersion = "1.4.154"
+var kiroIDEVersion = "1.7.25"
 
-// SetKiroIDEVersion overrides the Kiro IDE version used in request headers.
-// An empty value keeps the current default.
-func SetKiroIDEVersion(v string) {
-	if v != "" {
-		kiroIDEVersion = v
+// SetKiroIDEVersion overrides the Kiro IDE version advertised in request headers.
+// Empty values preserve the built-in default.
+func SetKiroIDEVersion(version string) {
+	if version != "" {
+		kiroIDEVersion = version
 	}
 }
 

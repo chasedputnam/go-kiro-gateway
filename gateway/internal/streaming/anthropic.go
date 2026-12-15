@@ -280,6 +280,17 @@ func StreamToAnthropic(w http.ResponseWriter, events <-chan KiroEvent, opts Anth
 			if event.ToolCall == nil {
 				continue
 			}
+			// Kiro can resend the start for a tool call it already streamed.
+			// Opening a second tool_use block with the same ID makes clients fail
+			// with "Duplicate tool input start", so skip the repeat.
+			if id := event.ToolCall.ID; id != "" {
+				if _, done := streamedToolCallIDs[id]; done {
+					continue
+				}
+				if activeToolBlockIndex >= 0 && activeToolCallID == id {
+					continue
+				}
+			}
 			closeThinkingBlock()
 			closeTextBlock()
 			closeActiveToolBlock()
