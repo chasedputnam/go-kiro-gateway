@@ -36,7 +36,8 @@ type Config struct {
 	CLIDBFile    string
 
 	// Proxy
-	VPNProxyURL string
+	VPNProxyURL    string
+	KiroIDEVersion string
 
 	// Timeouts
 	FirstTokenTimeout    time.Duration
@@ -137,6 +138,7 @@ func Load() (*Config, error) {
 	cfg.OpenAIAPIMode = envEnum("OPENAI_API_MODE", "responses", []string{"responses", "chat"})
 
 	cfg.VPNProxyURL = envStr("VPN_PROXY_URL", "")
+	cfg.KiroIDEVersion = envStr("KIRO_IDE_VERSION", "1.7.25")
 
 	cfg.FirstTokenTimeout = time.Duration(envFloat("FIRST_TOKEN_TIMEOUT", 30)) * time.Second
 	cfg.FirstTokenMaxRetries = envInt("FIRST_TOKEN_MAX_RETRIES", 3)

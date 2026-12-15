@@ -19,7 +19,7 @@ func clearConfigEnvVars(t *testing.T) {
 		"SERVER_HOST", "SERVER_PORT",
 		"PROXY_API_KEY", "REFRESH_TOKEN", "PROFILE_ARN",
 		"KIRO_REGION", "KIRO_CREDS_FILE", "KIRO_CLI_DB_FILE",
-		"VPN_PROXY_URL",
+		"VPN_PROXY_URL", "KIRO_IDE_VERSION",
 		"FIRST_TOKEN_TIMEOUT", "FIRST_TOKEN_MAX_RETRIES", "STREAMING_READ_TIMEOUT",
 		"FAKE_REASONING", "FAKE_REASONING_MAX_TOKENS",
 		"FAKE_REASONING_HANDLING", "FAKE_REASONING_INITIAL_BUFFER_SIZE",
@@ -108,6 +108,9 @@ func TestLoad_DefaultValues(t *testing.T) {
 	if cfg.Region != "us-east-1" {
 		t.Errorf("Region = %q, want %q", cfg.Region, "us-east-1")
 	}
+	if cfg.KiroIDEVersion != "1.7.25" {
+		t.Errorf("KiroIDEVersion = %q, want %q", cfg.KiroIDEVersion, "1.7.25")
+	}
 
 	// Timeout defaults
 	if cfg.FirstTokenTimeout != 30*time.Second {
@@ -185,6 +188,7 @@ func TestLoad_EnvOverridesDefaults(t *testing.T) {
 	t.Setenv("SERVER_HOST", "127.0.0.1")
 	t.Setenv("SERVER_PORT", "9090")
 	t.Setenv("KIRO_REGION", "eu-west-1")
+	t.Setenv("KIRO_IDE_VERSION", "9.8.7")
 	t.Setenv("FIRST_TOKEN_TIMEOUT", "30")
 	t.Setenv("STREAMING_READ_TIMEOUT", "600")
 	t.Setenv("DEBUG_MODE", "all")
@@ -204,6 +208,9 @@ func TestLoad_EnvOverridesDefaults(t *testing.T) {
 	}
 	if cfg.Region != "eu-west-1" {
 		t.Errorf("Region = %q, want %q", cfg.Region, "eu-west-1")
+	}
+	if cfg.KiroIDEVersion != "9.8.7" {
+		t.Errorf("KiroIDEVersion = %q, want %q", cfg.KiroIDEVersion, "9.8.7")
 	}
 	if cfg.FirstTokenTimeout != 30*time.Second {
 		t.Errorf("FirstTokenTimeout = %v, want 30s", cfg.FirstTokenTimeout)
