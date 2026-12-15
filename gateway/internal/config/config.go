@@ -37,7 +37,6 @@ type Config struct {
 
 	// Proxy
 	VPNProxyURL    string
-	KiroIDEVersion string
 
 	// KiroIDEVersion overrides the Kiro IDE version sent in User-Agent headers.
 	// Empty means use the built-in default.
