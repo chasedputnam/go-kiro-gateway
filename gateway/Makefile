@@ -65,9 +65,9 @@ clean:
 lint:
 	$(GO) vet ./...
 
-## docker: Build Docker image.
+## docker: Build Docker image (canonical Dockerfile is at the repo root).
 docker:
-	docker build -t $(BINARY_NAME):$(VERSION) .
+	docker build -t $(BINARY_NAME):$(VERSION) -f ../Dockerfile ..
 
 ## help: Show this help message.
 help:

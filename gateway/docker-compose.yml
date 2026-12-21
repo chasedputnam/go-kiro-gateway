@@ -1,9 +1,8 @@
-version: '3.8'
-
 services:
   kiro-gateway:
     build:
-      context: .
+      # Canonical Dockerfile is the repo-root one (context: repo root).
+      context: ..
       dockerfile: Dockerfile
       args:
         VERSION: "${VERSION:-dev}"
@@ -16,7 +15,7 @@ services:
       - SERVER_PORT=8000
 
       # Required: Set your proxy API key
-      - PROXY_API_KEY=${PROXY_API_KEY:-my-super-secret-password-123}
+      - PROXY_API_KEY=${PROXY_API_KEY:?PROXY_API_KEY is required}
 
       # Authentication (choose one method)
       # Option 1: Refresh token (env var)
